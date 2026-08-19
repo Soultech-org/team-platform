@@ -16,3 +16,11 @@ def create_ticket(*, title: str, owner: str) -> dict:
 
 def get_ticket(ticket_id: str) -> dict | None:
     return _tickets.get(ticket_id)
+
+
+def close_ticket(ticket_id: str) -> dict:
+    ticket = _tickets.get(ticket_id)
+    if ticket is None:
+        raise KeyError("ticket not found")
+    ticket["status"] = "closed"
+    return ticket
