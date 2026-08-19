@@ -9,3 +9,9 @@ def test_health():
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["ok"] is True
+
+
+def test_ready():
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json() == {"ready": True, "service": "platform"}
