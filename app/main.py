@@ -16,6 +16,11 @@ def health():
     return {"ok": True, "service": "platform"}
 
 
+@app.get("/ready")
+def ready():
+    return {"ready": True, "service": "platform"}
+
+
 @app.post("/tickets")
 def post_ticket(body: TicketIn):
     try:
